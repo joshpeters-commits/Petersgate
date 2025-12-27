@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="detail">
+    <div class="detail-image" style="{% if quest['image'] %}background-image: url('{{ url_for('static', filename='images/' + quest['image']) }}');{% endif %}">{% if not quest['image'] %}Quest{% endif %}</div>
+    <div class="detail-content">
+      <h2>{{ quest['name'] }}</h2>
+      <p><strong>Status:</strong> {{ quest['status'] }}</p>
+      <p>{{ quest['summary'] }}</p>
+      <h3>Acts & Guidance</h3>
+      {% if acts %}
+        <ul>
+        {% for act in acts %}
+          <li><a href="{{ url_for('playbook_detail', quest_id=quest['id']) }}">{{ act['act_title'] }}</a></li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>No playbook entries yet.</p>
+      {% endif %}
+      <h3>Update Progress</h3>
+      <form method="post">
+        <label for="status">Status</label>
+        <input type="text" id="status" name="status" value="{{ quest['status'] }}" />
+        <label for="summary">Summary</label>
+        <textarea id="summary" name="summary">{{ quest['summary'] }}</textarea>
+        <button type="submit">Update</button>
+      </form>
+    </div>
+  </div>
+  <p><a class="btn" href="{{ url_for('quests') }}">Back to Quests</a></p>
+{% endblock %}

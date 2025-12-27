@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Player Characters</h1>
+  <p>Your party of heroes</p>
+  <div class="card-grid">
+    {% for player in players %}
+    <div class="card">
+      <div class="image" style="{% if player['image'] %}background-image: url('{{ url_for('static', filename='images/' + player['image']) }}');{% endif %}">{% if not player['image'] %}PC{% endif %}</div>
+      <h3>{{ player['name'] }}</h3>
+      <div class="meta">{{ player['role'] }}</div>
+      <p>{{ player['description'][:100] }}{% if player['description']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('player_detail', player_id=player['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No players yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('player_new') }}">Create Player</a>
+{% endblock %}

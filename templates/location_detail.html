@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="detail">
+    <div class="detail-image" style="{% if location['image'] %}background-image: url('{{ url_for('static', filename='images/' + location['image']) }}');{% endif %}">{% if not location['image'] %}LOC{% endif %}</div>
+    <div class="detail-content">
+      <h2>{{ location['name'] }}</h2>
+      {% if location['region'] %}<p><strong>Type:</strong> {{ location['region'] }}</p>{% endif %}
+      <p>{{ location['description'] }}</p>
+    </div>
+  </div>
+  <p><a class="btn" href="{{ url_for('locations') }}">Back to Locations</a></p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ session['title'] }}</h1>
+  <p><em>{{ session['session_date'] }}</em></p>
+  <p>{{ session['summary'] }}</p>
+  <p><a class="btn" href="{{ url_for('sessions_list') }}">Back to Sessions</a></p>
+{% endblock %}

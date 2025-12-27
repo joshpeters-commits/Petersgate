@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Spells</h1>
+  <p>Magical abilities</p>
+  <div class="card-grid">
+    {% for spell in spells %}
+    <div class="card">
+      <div class="image" style="{% if spell['image'] %}background-image: url('{{ url_for('static', filename='images/' + spell['image']) }}');{% endif %}">{% if not spell['image'] %}Spell{% endif %}</div>
+      <h3>{{ spell['name'] }}</h3>
+      <div class="meta">{{ spell['level'] }}</div>
+      <p>{{ spell['description'][:100] }}{% if spell['description']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('spell_detail', spell_id=spell['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No spells yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('spell_new') }}">Create Spell</a>
+{% endblock %}

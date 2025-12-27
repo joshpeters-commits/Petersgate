@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Quests</h1>
+  <p>Your campaign goals</p>
+  <div class="card-grid">
+    {% for quest in quests %}
+    <div class="card">
+      <div class="image" style="{% if quest['image'] %}background-image: url('{{ url_for('static', filename='images/' + quest['image']) }}');{% endif %}">{% if not quest['image'] %}Quest{% endif %}</div>
+      <h3>{{ quest['name'] }}</h3>
+      <div class="meta">Status: {{ quest['status'] }}</div>
+      <p>{{ quest['summary'][:100] }}{% if quest['summary']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('quest_detail', quest_id=quest['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No quests yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('quest_new') }}">Create Quest</a>
+{% endblock %}

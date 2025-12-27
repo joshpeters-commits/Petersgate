@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Sessions</h1>
+  <p>Record of your campaign sessions</p>
+  <div class="card-grid">
+    {% for session in sessions %}
+    <div class="card">
+      <h3 style="padding: 16px; color: #f6c177;">{{ session['title'] }}</h3>
+      <div class="meta" style="padding: 0 16px;">{{ session['session_date'] }}</div>
+      <p style="padding: 0 16px 16px;">{{ session['summary'][:100] }}{% if session['summary']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('session_detail', session_id=session['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No sessions yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('session_new') }}">Create Session</a>
+{% endblock %}

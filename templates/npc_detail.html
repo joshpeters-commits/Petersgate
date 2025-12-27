@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="detail">
+    <div class="detail-image" style="{% if npc['image'] %}background-image: url('{{ url_for('static', filename='images/' + npc['image']) }}');{% endif %}">{% if not npc['image'] %}NPC{% endif %}</div>
+    <div class="detail-content">
+      <h2>{{ npc['name'] }}</h2>
+      {% if npc['role'] %}<p><strong>Role:</strong> {{ npc['role'] }}</p>{% endif %}
+      <p>{{ npc['description'] }}</p>
+    </div>
+  </div>
+  <p><a class="btn" href="{{ url_for('npcs') }}">Back to NPCs</a></p>
+{% endblock %}

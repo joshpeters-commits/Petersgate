@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ quest['name'] }}</h1>
+  <p><em>Playbook</em></p>
+  {% for act in acts %}
+    <div class="playbook-act">
+      <h2>{{ act['act_title'] }}</h2>
+      <p style="white-space: pre-line;">{{ act['content'] }}</p>
+    </div>
+  {% else %}
+    <p>No playbook entries available.</p>
+  {% endfor %}
+  <p><a class="btn" href="{{ url_for('dm_guide') }}">Back to DM Guide</a></p>
+{% endblock %}

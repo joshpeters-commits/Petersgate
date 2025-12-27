@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{#
+  Player detail page.  Displays the character’s portrait and an expanded
+  character sheet if available.  If no extended sheet is defined, falls
+  back to showing the basic role and description stored in the database.
+#}
+{% block content %}
+  <div class="player-detail">
+    <div class="player-image" style="{% if player['image'] %}background-image: url('{{ url_for('static', filename='images/' + player['image']) }}');{% endif %}">{% if not player['image'] %}PC{% endif %}</div>
+    <div class="player-info">
+      <h2>{{ player['name'] }}</h2>
+      {% if sheet %}
+        <p class="tagline">{{ sheet['tagline'] }}</p>
+        <p><strong>Role:</strong> {{ sheet['role'] }}</p>
+        <h3>Appearance</h3>
+        <p>{{ sheet['appearance'] }}</p>
+        <h3>Personality &amp; Quirks</h3>
+        <p>{{ sheet['quirks'] }}</p>
+        <h3>Motivations &amp; Fears</h3>
+        <p>{{ sheet['motivations'] }}</p>
+        {% if sheet.get('secrets') %}
+        <h3>Secrets</h3>
+        <p>{{ sheet['secrets'] }}</p>
+        {% endif %}
+        <h3>Relationships</h3>
+        <p>{{ sheet['relationships'] }}</p>
+        <h3>GM Notes</h3>
+        <p>{{ sheet['gm_notes'] }}</p>
+        <h3>Stats</h3>
+        <ul class="stats">
+          {% for k, v in sheet['stats'].items() %}
+            <li><strong>{{ k }}</strong>{% if k != 'Special' %}: {% for i in range(v) %}★{% endfor %}{% endif %}{% if k == 'Special' %}: {{ v }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p><strong>Role:</strong> {{ player['role'] }}</p>
+        <p>{{ player['description'] }}</p>
+      {% endif %}
+      <a class="btn" href="{{ url_for('players_list') }}">Back to Players</a>
+    </div>
+  </div>
+{% endblock %}

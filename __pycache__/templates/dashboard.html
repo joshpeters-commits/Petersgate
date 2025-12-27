@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section>
+    <!-- Hero image gives the dashboard a sense of place.  The image is pulled
+         from the world locations (Petersgate) and can be replaced by the user
+         by placing a file at static/images/hero.jpg.  If the hero image
+         doesn't exist, the CSS background colour still renders a dark panel. -->
+    <!-- Top banner image introduces Petersgate visually.  If you wish to customise
+         the artwork, replace the file at static/images/locations/petersgate.png
+         or update the src attribute below accordingly. -->
+    {# Use a dedicated hero banner image for the dashboard.  This file lives
+       under static/images/locations and can be replaced by the user.  If the
+       banner is missing the <img> element will still show nothing but the
+       layout remains intact. #}
+    <img class="hero-banner" src="{{ url_for('static', filename='images/locations/petersgate_banner.png') }}" alt="Petersgate" />
+    <h1>{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+    <div class="counts">
+      <div class="count-item">
+        <div class="count-number">{{ counts['players'] }}</div>
+        <div class="count-label">Players</div>
+      </div>
+      <div class="count-item">
+        <div class="count-number">{{ counts['npcs'] }}</div>
+        <div class="count-label">NPCs</div>
+      </div>
+      <div class="count-item">
+        <div class="count-number">{{ counts['locations'] }}</div>
+        <div class="count-label">Locations</div>
+      </div>
+      <div class="count-item">
+        <div class="count-number">{{ counts['quests'] }}</div>
+        <div class="count-label">Quests</div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Recent NPCs</h2>
+    <div class="card-grid">
+      {% for npc in recent_npcs %}
+      <div class="card">
+        <div class="image" style="{% if npc['image'] %}background-image: url('{{ url_for('static', filename='images/' + npc['image']) }}');{% endif %}">{% if not npc['image'] %}NPC{% endif %}</div>
+        <h3>{{ npc['name'] }}</h3>
+        <p>{{ npc['description'][:80] }}{% if npc['description']|length > 80 %}...{% endif %}</p>
+        <div class="meta">{{ npc['role'] }}</div>
+        <a class="btn" href="{{ url_for('npc_detail', npc_id=npc['id']) }}">View</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>Recent Locations</h2>
+    <div class="card-grid">
+      {% for loc in recent_locations %}
+      <div class="card">
+        <div class="image" style="{% if loc['image'] %}background-image: url('{{ url_for('static', filename='images/' + loc['image']) }}');{% endif %}">{% if not loc['image'] %}LOC{% endif %}</div>
+        <h3>{{ loc['name'] }}</h3>
+        <p>{{ loc['description'][:80] }}{% if loc['description']|length > 80 %}...{% endif %}</p>
+        <div class="meta">{{ loc['region'] }}</div>
+        <a class="btn" href="{{ url_for('location_detail', location_id=loc['id']) }}">View</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section>
+    <h2>Recent Quests</h2>
+    <div class="card-grid">
+      {% for quest in recent_quests %}
+      <div class="card">
+        <div class="image" style="{% if quest['image'] %}background-image: url('{{ url_for('static', filename='images/' + quest['image']) }}');{% endif %}">{% if not quest['image'] %}Quest{% endif %}</div>
+        <h3>{{ quest['name'] }}</h3>
+        <p>{{ quest['summary'][:80] }}{% if quest['summary']|length > 80 %}...{% endif %}</p>
+        <div class="meta">Status: {{ quest['status'] }}</div>
+        <a class="btn" href="{{ url_for('quest_detail', quest_id=quest['id']) }}">View</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

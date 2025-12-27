@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>NPCs</h1>
+  <p>Your cast of characters</p>
+  <div class="card-grid">
+    {% for npc in npcs %}
+    <div class="card">
+      <div class="image" style="{% if npc['image'] %}background-image: url('{{ url_for('static', filename='images/' + npc['image']) }}');{% endif %}">{% if not npc['image'] %}NPC{% endif %}</div>
+      <h3>{{ npc['name'] }}</h3>
+      <div class="meta">{{ npc['role'] }}</div>
+      <p>{{ npc['description'][:80] }}{% if npc['description']|length > 80 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('npc_detail', npc_id=npc['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No NPCs yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('npc_new') }}">Create NPC</a>
+{% endblock %}

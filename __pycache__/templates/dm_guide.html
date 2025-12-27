@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Dungeon Master Guide</h1>
+  <p>Quest playbooks and tools for the DM.</p>
+  <h2>Quest Guides</h2>
+  <div class="card-grid">
+    {% for quest in quests %}
+    <div class="card">
+      <div class="image" style="{% if quest['image'] %}background-image: url('{{ url_for('static', filename='images/' + quest['image']) }}');{% endif %}">{% if not quest['image'] %}Quest{% endif %}</div>
+      <h3>{{ quest['name'] }}</h3>
+      <div class="meta">Status: {{ quest['status'] }}</div>
+      <p>{{ quest['summary'][:100] }}{% if quest['summary']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('playbook_detail', quest_id=quest['id']) }}">Open Playbook</a>
+    </div>
+    {% else %}
+    <p>No quests available.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

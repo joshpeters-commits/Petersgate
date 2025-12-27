@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="detail">
+    <div class="detail-image" style="{% if spell['image'] %}background-image: url('{{ url_for('static', filename='images/' + spell['image']) }}');{% endif %}">{% if not spell['image'] %}Spell{% endif %}</div>
+    <div class="detail-content">
+      <h2>{{ spell['name'] }}</h2>
+      <p><strong>Level:</strong> {{ spell['level'] }}</p>
+      <p>{{ spell['description'] }}</p>
+    </div>
+  </div>
+  <p><a class="btn" href="{{ url_for('spells_list') }}">Back to Spells</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="detail">
+    <div class="detail-image" style="{% if item['image'] %}background-image: url('{{ url_for('static', filename='images/' + item['image']) }}');{% endif %}">{% if not item['image'] %}Item{% endif %}</div>
+    <div class="detail-content">
+      <h2>{{ item['name'] }}</h2>
+      <p><strong>Type:</strong> {{ item['type'] }}</p>
+      <p><strong>Value:</strong> {{ item['value'] }}</p>
+      <p>{{ item['description'] }}</p>
+    </div>
+  </div>
+  <p><a class="btn" href="{{ url_for('items') }}">Back to Items</a></p>
+{% endblock %}

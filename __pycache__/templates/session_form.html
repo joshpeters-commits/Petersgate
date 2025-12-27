@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <form method="post">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required />
+    <label for="session_date">Date</label>
+    <input type="date" id="session_date" name="session_date" />
+    <label for="summary">Summary</label>
+    <textarea id="summary" name="summary" required></textarea>
+    <button type="submit">Create</button>
+  </form>
+{% endblock %}

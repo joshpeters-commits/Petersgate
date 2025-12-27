@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Locations</h1>
+  <p>Places in your world</p>
+  <div class="card-grid">
+    {% for loc in locations %}
+    <div class="card">
+      <div class="image" style="{% if loc['image'] %}background-image: url('{{ url_for('static', filename='images/' + loc['image']) }}');{% endif %}">{% if not loc['image'] %}LOC{% endif %}</div>
+      <h3>{{ loc['name'] }}</h3>
+      <div class="meta">{{ loc['region'] or '—' }}</div>
+      <p>{{ loc['description'][:100] }}{% if loc['description']|length > 100 %}...{% endif %}</p>
+      <a class="btn" href="{{ url_for('location_detail', location_id=loc['id']) }}">View</a>
+    </div>
+    {% else %}
+    <p>No locations yet.</p>
+    {% endfor %}
+  </div>
+  <a class="btn" href="{{ url_for('location_new') }}">Create Location</a>
+{% endblock %}
