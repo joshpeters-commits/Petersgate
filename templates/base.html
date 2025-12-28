@@ -7,24 +7,31 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   </head>
   <body>
-    <div class="sidebar">
-      <div class="sidebar-header">
-        <h2>Petersgate</h2>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+          <span class="brand-mark">✦</span>
+          <span class="brand-text">Rissy Campaign Studio</span>
+        </a>
+        <nav class="topnav">
+          <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.path == '/' else '' }}">Lore</a>
+          <a href="{{ url_for('quests') }}" class="{{ 'active' if request.path.startswith('/quest') or request.path == '/quests' else '' }}">Quests</a>
+          <a href="{{ url_for('dm_guide') }}" class="{{ 'active' if request.path == '/dm_guide' or request.path.startswith('/playbook') else '' }}">DM Guide</a>
+          <a href="{{ url_for('players_list') }}" class="{{ 'active' if request.path.startswith('/players') or request.path.startswith('/player') else '' }}">Players</a>
+          <a href="{{ url_for('npcs') }}" class="{{ 'active' if request.path.startswith('/npc') or request.path == '/npcs' else '' }}">NPCs</a>
+          <a href="{{ url_for('locations') }}" class="{{ 'active' if request.path.startswith('/location') or request.path == '/locations' else '' }}">Locations</a>
+          <a href="{{ url_for('items') }}" class="{{ 'active' if request.path.startswith('/item') or request.path == '/items' else '' }}">Items</a>
+          <a href="{{ url_for('spells_list') }}" class="{{ 'active' if request.path.startswith('/spell') or request.path == '/spells' else '' }}">Spells</a>
+          <a href="{{ url_for('sessions_list') }}" class="{{ 'active' if request.path.startswith('/session') or request.path == '/sessions' else '' }}">Sessions</a>
+        </nav>
       </div>
-      <nav class="nav">
-        <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.path == '/' else '' }}">Dashboard</a>
-        <a href="{{ url_for('players_list') }}" class="{{ 'active' if request.path.startswith('/players') else '' }}">Players</a>
-        <a href="{{ url_for('npcs') }}" class="{{ 'active' if request.path.startswith('/npc') or request.path == '/npcs' else '' }}">NPCs</a>
-        <a href="{{ url_for('locations') }}" class="{{ 'active' if request.path.startswith('/location') or request.path == '/locations' else '' }}">Locations</a>
-        <a href="{{ url_for('quests') }}" class="{{ 'active' if request.path.startswith('/quest') or request.path == '/quests' else '' }}">Quests</a>
-        <a href="{{ url_for('items') }}" class="{{ 'active' if request.path.startswith('/item') or request.path == '/items' else '' }}">Items</a>
-        <a href="{{ url_for('spells_list') }}" class="{{ 'active' if request.path.startswith('/spell') or request.path == '/spells' else '' }}">Spells</a>
-        <a href="{{ url_for('sessions_list') }}" class="{{ 'active' if request.path.startswith('/session') or request.path == '/sessions' else '' }}">Sessions</a>
-        <a href="{{ url_for('dm_guide') }}" class="{{ 'active' if request.path == '/dm_guide' or request.path.startswith('/playbook') else '' }}">DM Guide</a>
-      </nav>
-    </div>
+      <div class="topbar-rule" aria-hidden="true"></div>
+    </header>
+
     <main class="main">
-      {% block content %}{% endblock %}
+      <div class="page">
+        {% block content %}{% endblock %}
+      </div>
     </main>
   </body>
 </html>
